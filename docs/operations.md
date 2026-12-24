@@ -71,7 +71,7 @@ the default stack does not expose these services to the surrounding network.
 
 ### Gateway from source
 
-Requires Go 1.26.10+ (see [go.mod](../go.mod)). Start only the dependencies
+Requires Go 1.27.5+ (see [go.mod](../go.mod)). Start only the dependencies
 so the containerized gateway does not compete for port 8080:
 
 ```sh
@@ -114,7 +114,7 @@ as described in [configuration](configuration.md#upstreams-and-routing).
 
 ### Development checks
 
-Use Go 1.26.10+ and golangci-lint 2.12.x. The measurement fixtures also
+Use Go 1.27.5+ and golangci-lint 2.16.x. The measurement fixtures also
 require Bash, jq, bc, awk, GNU date and Node.js. These checks do not require
 a cloud account:
 
