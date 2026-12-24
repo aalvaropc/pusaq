@@ -9,6 +9,8 @@ import (
 	"io"
 	"log/slog"
 	"net/http"
+	"strconv"
+	"strings"
 	"time"
 
 	"github.com/aalvaropc/pusaq/internal/breaker"
@@ -186,7 +188,7 @@ func decodeError(err error) error {
 	if !errors.As(err, &typeErr) {
 		return core.NewError(core.CodeInvalidRequest, "request body is not valid JSON")
 	}
-	switch typeErr.Field {
+	switch fieldPath(typeErr.Field) {
 	case "max_tokens":
 		return errMaxTokens
 	case "messages.content":
@@ -194,6 +196,17 @@ func decodeError(err error) error {
 	}
 	param := paramPath(typeErr.Field)
 	return core.InvalidField(param, "%s has the wrong type", param)
+}
+
+func fieldPath(field string) string {
+	parts := strings.Split(field, ".")
+	kept := parts[:0]
+	for _, part := range parts {
+		if _, err := strconv.Atoi(part); err != nil {
+			kept = append(kept, part)
+		}
+	}
+	return strings.Join(kept, ".")
 }
 
 var (
