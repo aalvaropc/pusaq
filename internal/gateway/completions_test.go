@@ -248,3 +248,16 @@ func TestCompletionsUpstreamErrorPropagates(t *testing.T) {
 		t.Fatalf("ServedModel = %q after upstream error", req.ServedModel)
 	}
 }
+
+func TestFieldPathDropsArrayIndexes(t *testing.T) {
+	for field, want := range map[string]string{
+		"messages.content":    "messages.content",
+		"messages.0.content":  "messages.content",
+		"messages.12.content": "messages.content",
+		"max_tokens":          "max_tokens",
+	} {
+		if got := fieldPath(field); got != want {
+			t.Errorf("fieldPath(%q) = %q, want %q", field, got, want)
+		}
+	}
+}
