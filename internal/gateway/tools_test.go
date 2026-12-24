@@ -490,3 +490,17 @@ func TestToolCallFingerprints(t *testing.T) {
 		t.Fatal("a stream with an out-of-range tool-call index was offered to the shadow cache")
 	}
 }
+
+func TestParamPathDropsArrayIndexes(t *testing.T) {
+	for field, want := range map[string]string{
+		"tools.function.description":             "tools[].function.description",
+		"tools.0.function.description":           "tools[].function.description",
+		"messages.1.tool_calls.0.id":             "messages[].tool_calls[].id",
+		"messages.tool_calls.function.arguments": "messages[].tool_calls[].function.arguments",
+		"temperature":                            "temperature",
+	} {
+		if got := paramPath(field); got != want {
+			t.Errorf("paramPath(%q) = %q, want %q", field, got, want)
+		}
+	}
+}

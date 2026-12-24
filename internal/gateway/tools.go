@@ -6,6 +6,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"regexp"
+	"strconv"
 	"strings"
 
 	"github.com/aalvaropc/pusaq/internal/core"
@@ -30,7 +31,13 @@ func absent(raw json.RawMessage) bool {
 }
 
 func paramPath(field string) string {
-	parts := strings.Split(field, ".")
+	var parts []string
+	for _, p := range strings.Split(field, ".") {
+		if _, err := strconv.Atoi(p); err == nil {
+			continue
+		}
+		parts = append(parts, p)
+	}
 	for i, p := range parts[:len(parts)-1] {
 		switch p {
 		case "messages", "tools", "tool_calls":
